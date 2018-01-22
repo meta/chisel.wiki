@@ -1,14 +1,11 @@
-Documentation for the `findinstances` command.
+## `findinstances` Additional Documentation
 
-    Two syntactical exceptions are:
+## NSPredicate syntax
 
-        * The # character is required when a keypath contains an NSPredicate
-          keyword. See #size in the examples above.
+Generally, `NSPredicate` syntax is somewhat guessable and intuitive (relative to popular programming languages). There are two exceptions:
 
-        * The @ character is used for keypaths on collections to indicate the
-          keypath applies to the collection itself, not its items. By default,
-          keypaths on collections are applied to their elents. For example,
-          using a `count` keypath on an array will result in an array with the
-          count value of each item of the origianl array ([T] -> [Int]).
-          Instead, using a `@count` keypath will result in the count of the
-          array ([T] -> Int).
+1. When a keypath contains a reserved keyword, it has to be escaped with `#`. An example of this is referring to a layer's `size`. Since `size` is a reserved words in `NSPredicate`'s language, it has to be escaped using `#`. To get the height of a view, for example: `view.layer.bounds.#size.height`.
+
+2. For collections, keypaths apply to the items inside the collection, not the outer collection itself. To make a key apply to the collection itself, escape the key with `@`. An example is referring to the `count` of a collection. The expression `subviews.count` does not return the number of subviews. Instead, it tries to get the `count` property of each subview. The `@` symbol tells `NSPredicate` to directly access the `count` of the container. Referring back to the example, the keypath `subviews.@count` will return the number of subviews.
+
+For more information on NSPredicate syntax, the "Predicate Programming Guide" has some detail.
