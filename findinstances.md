@@ -8,4 +8,4 @@ Generally, `NSPredicate` syntax is somewhat guessable and intuitive (relative to
 
 2. For collections, keypaths apply to the items inside the collection, not the outer collection itself. To make a key apply to the collection itself, escape the key with `@`. An example is referring to the `count` of a collection. The expression `subviews.count` does not return the number of subviews. Instead, it tries to get the `count` property of each subview. The `@` symbol tells `NSPredicate` to directly access the `count` of the container. Referring back to the example, the keypath `subviews.@count` will return the number of subviews.
 
-For more information on NSPredicate syntax, the "Predicate Programming Guide" has some detail.
+For more information on `NSPredicate` syntax, the "Predicate Programming Guide" has some detail. The list of reserved words is in the "Predicate Format String Syntax" section.
